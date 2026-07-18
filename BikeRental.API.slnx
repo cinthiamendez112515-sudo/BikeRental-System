@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../BikeRental.Application/BikeRental.Application.csproj" />
   <Project Path="../BikeRental.Domain/BikeRental.Domain.csproj" />
   <Project Path="../BikeRental.Infrastructure/BikeRental.Infrastructure.csproj" />
   <Project Path="BikeRental.API.csproj" />
