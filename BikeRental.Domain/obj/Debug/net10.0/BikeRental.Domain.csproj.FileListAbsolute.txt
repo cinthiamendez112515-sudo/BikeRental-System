@@ -1,0 +1,13 @@
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\bin\Debug\net10.0\BikeRental.Domain.deps.json
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\bin\Debug\net10.0\BikeRental.Domain.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\bin\Debug\net10.0\BikeRental.Domain.pdb
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.csproj.AssemblyReference.cache
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.AssemblyInfoInputs.cache
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.AssemblyInfo.cs
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.csproj.CoreCompileInputs.cache
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.sourcelink.json
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\refint\BikeRental.Domain.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\BikeRental.Domain.pdb
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Domain\obj\Debug\net10.0\ref\BikeRental.Domain.dll

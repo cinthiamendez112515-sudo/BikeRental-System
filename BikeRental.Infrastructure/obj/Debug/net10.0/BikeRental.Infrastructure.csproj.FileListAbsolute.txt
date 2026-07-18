@@ -1,0 +1,16 @@
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\bin\Debug\net10.0\BikeRental.Infrastructure.deps.json
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\bin\Debug\net10.0\BikeRental.Infrastructure.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\bin\Debug\net10.0\BikeRental.Infrastructure.pdb
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\bin\Debug\net10.0\BikeRental.Domain.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\bin\Debug\net10.0\BikeRental.Domain.pdb
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.AssemblyInfo.cs
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.sourcelink.json
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRent.23C6CA51.Up2Date
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\refint\BikeRental.Infrastructure.dll
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\BikeRental.Infrastructure.pdb
+C:\Users\dell\OneDrive\Desktop\Cinthia\BikeRental.API\BikeRental.Infrastructure\obj\Debug\net10.0\ref\BikeRental.Infrastructure.dll
