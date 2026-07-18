@@ -2,9 +2,9 @@
 {
     public class BicicletaDto
     {
-        public string Codigo { get; set; }
-        public string Tipo { get; set; }
+        public string Codigo { get; set; } = string.Empty;
+        public string Tipo { get; set; } = string.Empty;
         public decimal TarifaPorHora { get; set; }
-        public string Estado { get; set; }
+        public string Estado { get; set; } = string.Empty;
     }
 }

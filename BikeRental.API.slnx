@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="BikeRental.API/BikeRental.API.csproj" />
+  <Project Path="BikeRental.Domain/BikeRental.Domain.csproj" Id="3fce3a28-3e4e-41eb-93b5-6cc982879d9c" />
+  <Project Path="BikeRental.Infrastructure/BikeRental.Infrastructure.csproj" Id="57a5c0e6-8ebf-439e-ad3b-b6059d52a617" />
 </Solution>

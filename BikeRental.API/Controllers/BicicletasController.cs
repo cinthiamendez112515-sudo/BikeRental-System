@@ -1,8 +1,7 @@
-﻿using BikeRental.API.Context;
+﻿using Microsoft.AspNetCore.Mvc;
+using BikeRental.Domain.Entities;
 using BikeRental.API.DTOs;
-using BikeRental.API.Entities;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using BikeRental.Infrastructure.Interfaces;
 
 namespace BikeRental.API.Controllers
 {
@@ -10,27 +9,33 @@ namespace BikeRental.API.Controllers
     [ApiController]
     public class BicicletasController : ControllerBase
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IBicicletaRepository _bicicletaRepository;
 
-        public BicicletasController(ApplicationDbContext context)
+        public BicicletasController(IBicicletaRepository bicicletaRepository)
         {
-            _context = context;
+            _bicicletaRepository = bicicletaRepository;
         }
 
+        // GET: api/Bicicletas
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Bicicleta>>> GetBicicletas()
         {
-            return await _context.Bicicletas.ToListAsync();
+            var bicicletas = await _bicicletaRepository.GetBicicletasAsync();
+            return Ok(bicicletas);
         }
 
+        // GET: api/Bicicletas/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Bicicleta>> GetBicicleta(int id)
         {
-            var bicicleta = await _context.Bicicletas.FindAsync(id);
-            if (bicicleta == null) return NotFound();
-            return bicicleta;
+            var bicicleta = await _bicicletaRepository.GetBicicletaByIdAsync(id);
+            if (bicicleta == null)
+                return NotFound();
+
+            return Ok(bicicleta);
         }
 
+        // POST: api/Bicicletas
         [HttpPost]
         public async Task<ActionResult<Bicicleta>> PostBicicleta(BicicletaDto bicicletaDto)
         {
@@ -42,36 +47,38 @@ namespace BikeRental.API.Controllers
                 Estado = bicicletaDto.Estado
             };
 
-            _context.Bicicletas.Add(bicicleta);
-            await _context.SaveChangesAsync();
+            await _bicicletaRepository.AddBicicletaAsync(bicicleta);
 
-            return CreatedAtAction(nameof(GetBicicleta), new { id = bicicleta.Id }, bicicleta);
+            // Nota: Aquí se usa BicicletaID en lugar de Id para evitar errores
+            return CreatedAtAction(nameof(GetBicicleta), new { id = bicicleta.BicicletaID }, bicicleta);
         }
 
+        // PUT: api/Bicicletas/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutBicicleta(int id, BicicletaDto bicicletaDto)
         {
-            var bicicleta = await _context.Bicicletas.FindAsync(id);
-            if (bicicleta == null) return NotFound();
+            var bicicleta = await _bicicletaRepository.GetBicicletaByIdAsync(id);
+            if (bicicleta == null)
+                return NotFound();
 
             bicicleta.Codigo = bicicletaDto.Codigo;
             bicicleta.Tipo = bicicletaDto.Tipo;
             bicicleta.TarifaPorHora = bicicletaDto.TarifaPorHora;
             bicicleta.Estado = bicicletaDto.Estado;
 
-            await _context.SaveChangesAsync();
+            _bicicletaRepository.UpdateBicicleta(bicicleta);
             return NoContent();
         }
 
+        // DELETE: api/Bicicletas/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBicicleta(int id)
         {
-            var bicicleta = await _context.Bicicletas.FindAsync(id);
-            if (bicicleta == null) return NotFound();
+            var bicicleta = await _bicicletaRepository.GetBicicletaByIdAsync(id);
+            if (bicicleta == null)
+                return NotFound();
 
-            _context.Bicicletas.Remove(bicicleta);
-            await _context.SaveChangesAsync();
-
+            _bicicletaRepository.DeleteBicicleta(bicicleta);
             return NoContent();
         }
     }

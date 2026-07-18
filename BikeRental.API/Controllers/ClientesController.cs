@@ -1,8 +1,6 @@
-﻿using BikeRental.API.Context;
-using BikeRental.API.DTOs;
-using BikeRental.API.Entities;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
+using BikeRental.Domain.Entities;
+using BikeRental.Infrastructure.Interfaces;
 
 namespace BikeRental.API.Controllers
 {
@@ -10,69 +8,31 @@ namespace BikeRental.API.Controllers
     [ApiController]
     public class ClientesController : ControllerBase
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IClienteRepository _clienteRepository;
 
-        public ClientesController(ApplicationDbContext context)
+        public ClientesController(IClienteRepository clienteRepository)
         {
-            _context = context;
+            _clienteRepository = clienteRepository;
         }
 
+        // GET: api/Clientes
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Cliente>>> GetClientes()
         {
-            return await _context.Clientes.ToListAsync();
+            var clientes = await _clienteRepository.GetClientesAsync();
+            return Ok(clientes);
         }
 
+        // GET: api/Clientes/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Cliente>> GetCliente(int id)
         {
-            var cliente = await _context.Clientes.FindAsync(id);
-            if (cliente == null) return NotFound();
-            return cliente;
-        }
-
-        [HttpPost]
-        public async Task<ActionResult<Cliente>> PostCliente(ClienteDto clienteDto)
-        {
-            var cliente = new Cliente
+            var cliente = await _clienteRepository.GetClienteByIdAsync(id);
+            if (cliente == null)
             {
-                Nombre = clienteDto.Nombre,
-                Cedula = clienteDto.Cedula,
-                Telefono = clienteDto.Telefono,
-                Correo = clienteDto.Correo
-            };
-
-            _context.Clientes.Add(cliente);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetCliente), new { id = cliente.Id }, cliente);
-        }
-
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutCliente(int id, ClienteDto clienteDto)
-        {
-            var cliente = await _context.Clientes.FindAsync(id);
-            if (cliente == null) return NotFound();
-
-            cliente.Nombre = clienteDto.Nombre;
-            cliente.Cedula = clienteDto.Cedula;
-            cliente.Telefono = clienteDto.Telefono;
-            cliente.Correo = clienteDto.Correo;
-
-            await _context.SaveChangesAsync();
-            return NoContent();
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCliente(int id)
-        {
-            var cliente = await _context.Clientes.FindAsync(id);
-            if (cliente == null) return NotFound();
-
-            _context.Clientes.Remove(cliente);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
+                return NotFound();
+            }
+            return Ok(cliente);
         }
     }
 }
