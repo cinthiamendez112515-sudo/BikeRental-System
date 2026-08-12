@@ -1,0 +1,108 @@
+﻿@page "/bikes"
+@using BikeRental.Domain.Entities
+@inject HttpClient Http
+
+<PageTitle>Gestión de Bicicletas</PageTitle>
+
+<h3 class="mb-4">🚲 Gestión de Bicicletas</h3>
+
+<!-- Formulario para agregar una nueva bicicleta -->
+<div class="card mb-4 p-3 shadow-sm">
+    <h5 class="card-title mb-3">Agregar Nueva Bicicleta</h5>
+    <EditForm Model="newBike" OnValidSubmit="CreateBike">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-3">
+                <label class="form-label">Marca</label>
+                <InputText @bind-Value="newBike.Brand" class="form-control" placeholder="Ej: Trek" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Modelo</label>
+                <InputText @bind-Value="newBike.Model" class="form-control" placeholder="Ej: Marlin 5" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Precio por Día ($)</label>
+                <InputNumber @bind-Value="newBike.PricePerDay" class="form-control" placeholder="Ej: 25.00" required />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Guardar Bicicleta</button>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+<!-- Tabla del catálogo de bicicletas -->
+@if (bikes == null)
+{
+    <p><em>Cargando bicicletas...</em></p>
+}
+else if (!bikes.Any())
+{
+    <div class="alert alert-info">No hay bicicletas registradas todavía.</div>
+}
+else
+{
+    <table class="table table-striped table-hover shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Precio / Día</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bike in bikes)
+            {
+                <tr>
+                    <td>@bike.Id</td>
+                    <td>@bike.Brand</td>
+                    <td>@bike.Model</td>
+                    <td>$@bike.PricePerDay.ToString("N2")</td>
+                    <td>
+                        @if (bike.IsAvailable)
+                        {
+                            <span class="badge bg-success">Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Ocupada</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Bike>? bikes;
+    private Bike newBike = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadBikes();
+    }
+
+    private async Task LoadBikes()
+    {
+        try
+        {
+            bikes = await Http.GetFromJsonAsync<List<Bike>>("api/bikes");
+        }
+        catch (Exception)
+        {
+            bikes = new List<Bike>();
+        }
+    }
+
+    private async Task CreateBike()
+    {
+        var response = await Http.PostAsJsonAsync("api/bikes", newBike);
+        if (response.IsSuccessStatusCode)
+        {
+            newBike = new Bike(); 
+            await LoadBikes();   
+        }
+    }
+}
