@@ -1,0 +1,99 @@
+:root {
+    --y2k-bg: #e0f2fe;
+    --y2k-blue-main: #38bdf8;
+    --y2k-blue-soft: #bae6fd;
+    --y2k-blue-dark: #1d4ed8;
+    --y2k-border: #2563eb;
+    --y2k-window: #ffffff;
+    --y2k-yellow-accent: #fef08a;
+    --y2k-text: #0f172a;
+}
+
+body, html {
+    background-color: var(--y2k-bg) !important;
+    font-family: 'VT323', monospace !important;
+    font-size: 1.25rem;
+    color: var(--y2k-text);
+}
+
+.sidebar {
+    background-color: var(--y2k-blue-soft) !important;
+    background-image: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%) !important;
+    border-right: 4px solid var(--y2k-border);
+}
+
+    .sidebar .navbar-brand {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.8rem;
+        color: #2563eb !important;
+        text-shadow: 1px 1px 0px #fff;
+    }
+
+    .sidebar .nav-item a {
+        font-family: 'VT323', monospace;
+        font-size: 1.4rem;
+        color: #0f172a !important;
+        border: 2px solid transparent;
+        margin: 4px 8px;
+        border-radius: 0;
+    }
+
+        .sidebar .nav-item a.active,
+        .sidebar .nav-item a:hover {
+            background-color: #ffffff !important;
+            border: 2px solid var(--y2k-border) !important;
+            box-shadow: 3px 3px 0px var(--y2k-blue-dark);
+            color: #2563eb !important;
+            font-weight: bold;
+        }
+
+.top-row {
+    background-color: #e0f2fe !important;
+    border-bottom: 3px solid var(--y2k-border) !important;
+}
+
+    .top-row a {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 0.7rem;
+        color: var(--y2k-border) !important;
+    }
+
+.pixel-window {
+    background-color: var(--y2k-window);
+    border: 3px solid var(--y2k-border);
+    box-shadow: 4px 4px 0px var(--y2k-blue-dark);
+    margin-bottom: 20px;
+}
+
+.pixel-titlebar {
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    color: white;
+    padding: 6px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.65rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pixel-btn {
+    background-color: var(--y2k-yellow-accent);
+    border: 2px solid var(--y2k-border);
+    box-shadow: 2px 2px 0px #0f172a;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    padding: 4px 12px;
+    color: #0f172a;
+    text-decoration: none;
+    display: inline-block;
+}
+
+    .pixel-btn:hover {
+        background-color: #fde047;
+        color: #000;
+    }
+
+    .pixel-btn:active {
+        box-shadow: none;
+        transform: translate(2px, 2px);
+    }

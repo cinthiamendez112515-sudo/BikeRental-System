@@ -1,0 +1,198 @@
+﻿@page "/rentals"
+@using BikeRental.Domain.Entities
+@inject HttpClient Http
+
+<PageTitle>Gestión de Alquileres</PageTitle>
+
+<h3 class="mb-4">📋 Gestión de Alquileres</h3>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+        <strong>⚠️ Atención:</strong> @errorMessage
+        <button type="button" class="btn-close" @onclick="() => errorMessage = null"></button>
+    </div>
+}
+
+<!-- Formulario para Registrar Nuevo Alquiler -->
+<div class="card mb-4 p-3 shadow-sm">
+    <h5 class="card-title mb-3">Registrar Nuevo Alquiler</h5>
+    <EditForm Model="newRental" OnValidSubmit="CreateRental">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label font-weight-bold">Bicicleta</label>
+                <InputSelect @bind-Value="newRental.BikeId" class="form-select" required>
+                    <option value="0">-- Selecciona una bicicleta --</option>
+                    @if (bikes != null)
+                    {
+                        @foreach (var bike in bikes.Where(b => b.IsAvailable))
+                        {
+                            <option value="@bike.Id">@bike.Brand @bike.Model ($@bike.PricePerDay/día)</option>
+                        }
+                    }
+                </InputSelect>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label font-weight-bold">Cliente</label>
+                <InputSelect @bind-Value="newRental.CustomerId" class="form-select" required>
+                    <option value="0">-- Selecciona un cliente --</option>
+                    @if (customers != null)
+                    {
+                        @foreach (var customer in customers)
+                        {
+                            <option value="@customer.Id">@customer.FirstName @customer.LastName</option>
+                        }
+                    }
+                </InputSelect>
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">Registrar Alquiler</button>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+<!-- Tabla de Alquileres -->
+@if (rentals == null)
+{
+    <p><em>Cargando alquileres...</em></p>
+}
+else if (!rentals.Any())
+{
+    <div class="alert alert-info">No hay alquileres registrados todavía.</div>
+}
+else
+{
+    <table class="table table-striped table-hover shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Bicicleta</th>
+                <th>Cliente</th>
+                <th>Fecha de Alquiler</th>
+                <th>Fecha Devolución</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rental in rentals)
+            {
+                <tr>
+                    <td>@rental.Id</td>
+                    <td>@GetBikeName(rental.BikeId)</td>
+                    <td>@GetCustomerName(rental.CustomerId)</td>
+                    <td>@rental.RentalDate.ToShortDateString()</td>
+                    <td>
+                        @(rental.ReturnDate.HasValue ? rental.ReturnDate.Value.ToShortDateString() : "En curso")
+                    </td>
+                    <td class="text-center">
+                        @if (!rental.ReturnDate.HasValue)
+                        {
+                            <button class="btn btn-sm btn-outline-success" @onclick="() => ReturnBike(rental.Id)">
+                                🔄 Devolver
+                            </button>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Devuelto</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Rental>? rentals;
+    private List<Bike>? bikes;
+    private List<Customer>? customers;
+    private Rental newRental = new() { RentalDate = DateTime.Now };
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAllData();
+    }
+
+    private async Task LoadAllData()
+    {
+        errorMessage = null;
+        try
+        {
+            rentals = await Http.GetFromJsonAsync<List<Rental>>("api/rentals");
+            bikes = await Http.GetFromJsonAsync<List<Bike>>("api/bikes");
+            customers = await Http.GetFromJsonAsync<List<Customer>>("api/customers");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error al cargar los datos: {ex.Message}";
+        }
+    }
+
+    private async Task CreateRental()
+    {
+        if (newRental.BikeId == 0 || newRental.CustomerId == 0)
+        {
+            errorMessage = "Debes seleccionar una bicicleta y un cliente válidos.";
+            return;
+        }
+
+        errorMessage = null;
+        try
+        {
+            newRental.RentalDate = DateTime.Now;
+            var response = await Http.PostAsJsonAsync("api/rentals", newRental);
+            if (response.IsSuccessStatusCode)
+            {
+                newRental = new Rental { RentalDate = DateTime.Now };
+                await LoadAllData();
+            }
+            else
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                errorMessage = $"Error al registrar el alquiler: {content}";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Excepción: {ex.Message}";
+        }
+    }
+
+    private async Task ReturnBike(int rentalId)
+    {
+        errorMessage = null;
+        try
+        {
+            var response = await Http.PutAsync($"api/rentals/{rentalId}/return", null);
+            if (response.IsSuccessStatusCode)
+            {
+                await LoadAllData();
+            }
+            else
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                errorMessage = $"Error al registrar la devolución: {content}";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Excepción: {ex.Message}";
+        }
+    }
+
+    private string GetBikeName(int bikeId)
+    {
+        var bike = bikes?.FirstOrDefault(b => b.Id == bikeId);
+        return bike != null ? $"{bike.Brand} {bike.Model}" : $"Bicicleta #{bikeId}";
+    }
+
+    private string GetCustomerName(int customerId)
+    {
+        var customer = customers?.FirstOrDefault(c => c.Id == customerId);
+        return customer != null ? $"{customer.FirstName} {customer.LastName}".Trim() : $"Cliente #{customerId}";
+    }
+}
