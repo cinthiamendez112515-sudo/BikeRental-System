@@ -1,12 +1,12 @@
 ﻿@page "/bikes"
 @using BikeRental.Domain.Entities
 @inject HttpClient Http
+@inject IJSRuntime JSRuntime
 
 <PageTitle>Gestión de Bicicletas</PageTitle>
 
 <h3 class="mb-4">🚲 Gestión de Bicicletas</h3>
 
-<!-- Formulario para agregar una nueva bicicleta -->
 <div class="card mb-4 p-3 shadow-sm">
     <h5 class="card-title mb-3">Agregar Nueva Bicicleta</h5>
     <EditForm Model="newBike" OnValidSubmit="CreateBike">
@@ -20,8 +20,8 @@
                 <InputText @bind-Value="newBike.Model" class="form-control" placeholder="Ej: Marlin 5" required />
             </div>
             <div class="col-md-3">
-                <label class="form-label">Precio por Día ($)</label>
-                <InputNumber @bind-Value="newBike.PricePerDay" class="form-control" placeholder="Ej: 25.00" required />
+                <label class="form-label">Precio por Hora ($)</label>
+                <InputNumber @bind-Value="newBike.PricePerDay" class="form-control" placeholder="Ej: 5.00" required />
             </div>
             <div class="col-md-3 d-flex align-items-end">
                 <button type="submit" class="btn btn-primary w-100">Guardar Bicicleta</button>
@@ -30,7 +30,6 @@
     </EditForm>
 </div>
 
-<!-- Tabla del catálogo de bicicletas -->
 @if (bikes == null)
 {
     <p><em>Cargando bicicletas...</em></p>
@@ -47,8 +46,9 @@ else
                 <th>ID</th>
                 <th>Marca</th>
                 <th>Modelo</th>
-                <th>Precio / Día</th>
+                <th>Precio / Hora</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -68,6 +68,11 @@ else
                         {
                             <span class="badge bg-danger">Ocupada</span>
                         }
+                    </td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" @onclick="() => DeleteBike(bike.Id)">
+                            Eliminar
+                        </button>
                     </td>
                 </tr>
             }
@@ -101,8 +106,21 @@ else
         var response = await Http.PostAsJsonAsync("api/bikes", newBike);
         if (response.IsSuccessStatusCode)
         {
-            newBike = new Bike(); 
-            await LoadBikes();   
+            newBike = new Bike();
+            await LoadBikes();
+        }
+    }
+
+    private async Task DeleteBike(int id)
+    {
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "¿Deseas eliminar esta bicicleta?");
+        if (confirmed)
+        {
+            var response = await Http.DeleteAsync($"api/bikes/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                await LoadBikes();
+            }
         }
     }
 }

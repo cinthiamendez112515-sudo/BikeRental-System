@@ -35,5 +35,12 @@
     <ProjectReference Include="..\BikeRental.Domain\BikeRental.Domain.csproj" />
     <ProjectReference Include="..\BikeRental.Infrastructure\BikeRental.Infrastructure.csproj" />
   </ItemGroup>
-
+	
+<ItemGroup>
+	<Compile Remove="BikeRental.Web\**" />
+	<Content Remove="BikeRental.Web\**" />
+	<EmbeddedResource Remove="BikeRental.Web\**" />
+	<None Remove="BikeRental.Web\**" />
+</ItemGroup>
+	
 </Project>

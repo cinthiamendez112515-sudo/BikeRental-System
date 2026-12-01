@@ -40,6 +40,12 @@ public class RentalsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
+        var rental = await _rentalRepository.GetByIdAsync(id);
+        if (rental == null)
+        {
+            return NotFound("El alquiler no fue encontrado.");
+        }
+
         await _rentalRepository.DeleteAsync(id);
         return NoContent();
     }

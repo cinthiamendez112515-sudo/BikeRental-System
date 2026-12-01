@@ -2,6 +2,7 @@
   <Project Path="../BikeRental.Application/BikeRental.Application.csproj" />
   <Project Path="../BikeRental.Domain/BikeRental.Domain.csproj" />
   <Project Path="../BikeRental.Infrastructure/BikeRental.Infrastructure.csproj" />
-  <Project Path="../BikeRental.Web/BikeRental.Web.csproj" Id="a0cfc10f-8ce8-45c6-8c8f-9dd645c23a23" />
   <Project Path="BikeRental.API.csproj" />
+  <Project Path="BikeRental.SeleniumTests/BikeRental.SeleniumTests.csproj" />
+  <Project Path="BikeRental.Web/BikeRental.Web.csproj" />
 </Solution>
