@@ -270,5 +270,23 @@ BikeRentalSystem/
 ├── BikeRentalSystem.sln            # Archivo de solución Visual Studio
 └── README.md                      # Documentación del proyecto
 ```
+## 🧪 Pruebas Automatizadas con Selenium (QA)
 
+Este repositorio incluye la suite de pruebas automatizadas End-to-End (E2E) desarrolladas en **C#** con **Selenium WebDriver** para validar las funcionalidades principales del sistema **BikeRental**.
+
+### Tecnologías utilizadas
+* **C# / .NET**
+* **Selenium WebDriver** (Google Chrome / ChromeDriver)
+* **Reporte HTML personalizado** con evidencias visuales automáticas
+
+### Alcance de las pruebas
+Se automatizaron **15 escenarios de prueba** distribuidos en **5 Historias de Usuario** (`HU-01` a `HU-05`), cubriendo para cada una:
+1. **Camino feliz** (flujo principal esperado).
+2. **Prueba negativa** (validación de errores y datos inválidos).
+3. **Prueba de límites** (valores frontera y restricciones de longitud/rango).
+
+### Ubicación de evidencias
+* **Código fuente de pruebas:** `BikeRental.SeleniumTests/Program.cs`
+* **Reporte consolidado:** `BikeRental.SeleniumTests/Reportes/ReportePruebas.html`
+* **Capturas de pantalla:** `BikeRental.SeleniumTests/Capturas/`
 ---
